@@ -154,6 +154,7 @@
    a.append(make('span','gz-action-icon','📍'),make('span','gz-action-label','AMAP'));
    actions.append(a);
   }
+  actions.append(window.BYSharePlaceButton(r,citySlug));
   const beijingDiningIcon=cityCode==='北京'&&r.section==='dining' ? (/مخابز|الحلويات التقليدية/.test(String(r.subtype||''))?'🥐':/كافيه/.test(String(r.subtype||''))?'☕':'🍽️') : null;
   const side=make('div','gz-place-side by3-place-side',beijingDiningIcon||icons[r.section]||'📍');
   article.append(side,content,actions);return window.BY2_FAVORITES.addHeart(article,r,citySlug);
@@ -201,6 +202,7 @@
   const destination=shanghaiDining ? (fullChineseAddress?[String(r.zh||'').trim(),String(r.addressZh||'').trim()].filter(available).join(' ') : [r.zh,r.en,r.ar].find(available)) : (cityCode==='上海'||cityCode==='北京')?[r.zh,fullChineseAddress?r.addressZh:null,r.en,r.ar].find(available):(scopedChineseOnly?[fullChineseAddress?r.addressZh:null,r.zh,r.en,r.ar].find(available):[r.addressZh,r.zh,r.en,r.ar].find(available));
   if(destination){const b=button('',()=>scopedChineseOnly?copyVerified(destination,b):copy(destination,b),'gz-action gz-action-didi');b.dataset.label='DiDi';b.title='نسخ الوجهة لـ DiDi';b.setAttribute('aria-label','نسخ الوجهة لـ DiDi');const img=make('img','gz-action-icon by3-didi-image');img.src='assets/didi-taxi-approved.png';img.style.cssText='display:block!important;width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;max-height:27px!important;object-fit:contain!important;flex:0 0 27px!important;margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important';img.alt='';img.setAttribute('aria-hidden','true');b.append(img,make('span','gz-action-label','DiDi'));actions.append(b);
    const a=make('a','gz-amap gz-action gz-action-amap');a.href='https://uri.amap.com/search?keyword='+encodeURIComponent(destination)+'&city='+encodeURIComponent(cityCode||'深圳');a.target='_blank';a.rel='noopener noreferrer';a.title='البحث عن الوجهة في AMAP (ليس عنوانًا مؤكدًا)';a.setAttribute('aria-label',a.title);a.append(make('span','gz-action-icon','➤'),make('span','gz-action-label','AMAP'));actions.append(a);}
+  actions.append(window.BYSharePlaceButton(r,cityCode));
   actionsWrap.append(actions);
   const main=make('div','gz-place-main by3-place-main'),top=make('div','gz-place-top');
   if(available(r.subtype)&&!(shanghaiDining&&r.subtype==='المخابز'))top.append(make('span','gz-tag',tr(r.subtype)));else if(available(r.sourceCategory))top.append(make('span','gz-tag',tr(r.sourceCategory)));else top.append(make('span','gz-tag',labels[r.section]||r.section));main.append(top);
