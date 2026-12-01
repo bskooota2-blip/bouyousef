@@ -1,7 +1,7 @@
 import datetime as dt, hashlib, json, os, pathlib, re, urllib.request
 from zoneinfo import ZoneInfo
 ROOT=pathlib.Path(__file__).resolve().parents[1]; DATA=ROOT/'data'; FILE=DATA/'exhibitions-v037.json'
-TODAY=dt.datetime.now(ZoneInfo('Asia/Shanghai')).date(); END=TODAY+dt.timedelta(days=180)
+TODAY=dt.datetime.now(ZoneInfo('Asia/Shanghai')).date(); END=TODAY+dt.timedelta(days=365)
 GROUPS=['غوانزو، فوشان، شينزن، دونغقوان، تشوهاي، هونغ كونغ، مكاو','شنغهاي، إيوو، هانغتشو، سوتشو، نينغبو، نانجينغ','بكين، تشينغداو، تيانجين، شيامن، تشونغتشينغ، تشنغدو، هايكو، قويلين، يانغشوو، جانغجياجيه']
 FIELDS=['title','category','city','venue','start','end','source']
 def search(group):
