@@ -9,6 +9,7 @@
  function action(label,onClick){const b=text('button','by41-private-action',label);b.type='button';b.addEventListener('click',onClick);return b;}
  function linkAction(label,url){return action(label,()=>{if(url)window.open(url,'_blank','noopener,noreferrer');});}
  const sewingFactories=[
+   {"ar":"سَنوزي – ملابس الأطفال والمواليد","en":"Sunnozy – Lihu Shop","zh":"Sunnozy（荔湖大厦店）","city":"غوانزو – ليوان","specialty":"ملابس ومنتجات المواليد والأطفال بالجملة؛ OEM / ODM؛ خبرة معلنة 20 سنة.","moq":"غير مذكور؛ يُستفسر عنه مباشرة.","whatsapp":"+86 18665472575","wechat":"19270446005","email":"","website":"","addressZh":"广州市荔湾区中山八路荔湖大厦南座二楼A2140档","note_ar":"العنوان لمعرض البيع حسب الفيديو؛ عنوان المصنع الفعلي والحد الأدنى للطلب يحتاجان إلى تأكيد. بيانات التواصل من حساب المورد المرسل."},
    {
      ar:'مصنع كيه إكس إن إتش للملابس ⭐',
      en:'Guangzhou KXNH Clothing Co., Ltd.',
