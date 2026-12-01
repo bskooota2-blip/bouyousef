@@ -1,5 +1,14 @@
 'use strict';
 (function(){
+
+// DiDi inside Alipay: copy destination without delaying the user-initiated app launch.
+function openDidiAlipay(value){
+ const text=String(value||'').trim();
+ function fallbackCopy(){const el=document.createElement('textarea');el.value=text;el.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(el);el.select();try{document.execCommand('copy')}catch(e){}el.remove();}
+ if(text){if(navigator.clipboard?.writeText&&window.isSecureContext){navigator.clipboard.writeText(text).catch(fallbackCopy);}else fallbackCopy();}
+ window.location.href='alipays://platformapi/startapp?appId=20000778';
+}
+
  const DB=window.BY3_OTHER_CITIES?.cities||{};
  const loc=()=>window.BY2_L10N;
  const tr=v=>loc()?.term(v)||v;
@@ -134,11 +143,11 @@
   const actions=make('div','gz-place-actions by3-place-actions');
   function action(label,symbol,value,cls){
    if(!available(value))return;
-   const b=button('',()=>copy(value,b),'gz-action '+(cls||''));
+   const b=button('',()=>cls==='gz-action-didi'?openDidiAlipay(value):copy(value,b),'gz-action '+(cls||''));
    b.dataset.label=label;
    b.setAttribute('aria-label',label);
    b.title=label;
-   if(cls==='gz-action-didi'){const img=make('img','gz-action-icon by3-didi-image');img.src='assets/didi-taxi-approved.png';img.style.cssText='display:block!important;width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;max-height:27px!important;object-fit:contain!important;flex:0 0 27px!important;margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important';img.alt='';img.setAttribute('aria-hidden','true');b.append(img);}else b.append(make('span','gz-action-icon',symbol));b.append(make('span','gz-action-label',label==='نسخ الاسم والعنوان الصيني'?'نسخ':label));
+   if(cls==='gz-action-didi'){const img=make('img','gz-action-icon by3-didi-image');img.src='assets/didi-taxi-approved.png';img.style.cssText='display:block!important;width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;max-height:27px!important;object-fit:contain!important;flex:0 0 27px!important;margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important';img.alt='';img.setAttribute('aria-hidden','true');b.append(img);}else b.append(make('span','gz-action-icon',symbol));b.append(make('span','gz-action-label',cls==='gz-action-didi'?'DiDi':label==='نسخ الاسم والعنوان الصيني'?'نسخ':label));
    actions.append(b);
   }
   // V038.1: a single copy control retains both pieces of Chinese information.
@@ -147,7 +156,7 @@
   action('نسخ الاسم والعنوان الصيني','⧉',copyText,'gz-action-copy');
   const dest=[r.addressZh,r.zh,r.en,r.ar].find(available);
   if(available(dest)){
-   action('نسخ الوجهة لـ DiDi','🚕',dest,'gz-action-didi');
+   action('فتح DiDi داخل Alipay','🚕',dest,'gz-action-didi');
    const a=make('a','gz-action gz-action-amap');
    a.target='_blank';a.rel='noopener noreferrer';a.href='https://uri.amap.com/search?keyword='+encodeURIComponent(dest);
    a.setAttribute('aria-label','البحث في AMAP');a.title='البحث في AMAP';
@@ -200,7 +209,7 @@
   if(combinedChineseCopy)addCopy('نسخ الاسم والعنوان الصيني',combinedChineseCopy,'⧉');
   // Prefer the actual Chinese place name unless a full Chinese address is known.
   const destination=shanghaiDining ? (fullChineseAddress?[String(r.zh||'').trim(),String(r.addressZh||'').trim()].filter(available).join(' ') : [r.zh,r.en,r.ar].find(available)) : (cityCode==='上海'||cityCode==='北京')?[r.zh,fullChineseAddress?r.addressZh:null,r.en,r.ar].find(available):(scopedChineseOnly?[fullChineseAddress?r.addressZh:null,r.zh,r.en,r.ar].find(available):[r.addressZh,r.zh,r.en,r.ar].find(available));
-  if(destination){const b=button('',()=>scopedChineseOnly?copyVerified(destination,b):copy(destination,b),'gz-action gz-action-didi');b.dataset.label='DiDi';b.title='نسخ الوجهة لـ DiDi';b.setAttribute('aria-label','نسخ الوجهة لـ DiDi');const img=make('img','gz-action-icon by3-didi-image');img.src='assets/didi-taxi-approved.png';img.style.cssText='display:block!important;width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;max-height:27px!important;object-fit:contain!important;flex:0 0 27px!important;margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important';img.alt='';img.setAttribute('aria-hidden','true');b.append(img,make('span','gz-action-label','DiDi'));actions.append(b);
+  if(destination){const b=button('',()=>openDidiAlipay(destination),'gz-action gz-action-didi');b.dataset.label='DiDi';b.title='فتح DiDi داخل Alipay';b.setAttribute('aria-label','فتح DiDi داخل Alipay');const img=make('img','gz-action-icon by3-didi-image');img.src='assets/didi-taxi-approved.png';img.style.cssText='display:block!important;width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;max-height:27px!important;object-fit:contain!important;flex:0 0 27px!important;margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important';img.alt='';img.setAttribute('aria-hidden','true');b.append(img,make('span','gz-action-label','DiDi'));actions.append(b);
    const a=make('a','gz-amap gz-action gz-action-amap');a.href='https://uri.amap.com/search?keyword='+encodeURIComponent(destination)+'&city='+encodeURIComponent(cityCode||'深圳');a.target='_blank';a.rel='noopener noreferrer';a.title='البحث عن الوجهة في AMAP (ليس عنوانًا مؤكدًا)';a.setAttribute('aria-label',a.title);a.append(make('span','gz-action-icon','➤'),make('span','gz-action-label','AMAP'));actions.append(a);}
   actions.append(window.BYSharePlaceButton(r,cityCode));
   actionsWrap.append(actions);

@@ -1,4 +1,13 @@
 'use strict';
+
+// DiDi inside Alipay: copy destination without delaying the user-initiated app launch.
+function openDidiAlipay(value){
+ const text=String(value||'').trim();
+ function fallbackCopy(){const el=document.createElement('textarea');el.value=text;el.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(el);el.select();try{document.execCommand('copy')}catch(e){}el.remove();}
+ if(text){if(navigator.clipboard?.writeText&&window.isSecureContext){navigator.clipboard.writeText(text).catch(fallbackCopy);}else fallbackCopy();}
+ window.location.href='alipays://platformapi/startapp?appId=20000778';
+}
+
 /* V009: shared V006 navigation, Guangzhou records only. No new data for other cities. */
 (()=>{
  const store=window.BY3_GUANGZHOU;
@@ -8,9 +17,9 @@
  const baseSearch=searchNow;
  let selectedFilter='الكل',selectedCafeTag='الكل',localSearch='',pageSize=12,highlighted='',lastSection='';
  const ui={
- ar:{all:'الكل',search:'ابحث داخل القسم...',found:'عدد الأماكن',copyName:'نسخ الاسم الصيني',copyAddress:'نسخ العنوان الصيني',copyDidi:'نسخ الوجهة لـ DiDi',amap:'فتح البحث في AMAP',metro:'المترو',address:'العنوان الصيني',addressEn:'العنوان الإنجليزي',note:'ملاحظات',more:'عرض المزيد',copied:'تم نسخ النص',unavailable:'تعذر النسخ آليًا',missing:'المعلومة غير متوفرة في المصدر',info:'معلومات غوانزو',searchMatches:'نتائج مطابقة داخل غوانزو',newLabel:'✨ جديد',noResult:'لا توجد نتائج مطابقة'},
- en:{all:'All',search:'Search within this section...',found:'Places',copyName:'Copy Chinese name',copyAddress:'Copy Chinese address',copyDidi:'Copy for DiDi',amap:'Search AMAP',metro:'Metro',address:'Chinese address',addressEn:'English address',note:'Notes',more:'Show more',copied:'Copied',unavailable:'Could not copy automatically',missing:'Not provided in source',info:'About Guangzhou',searchMatches:'Matching places in Guangzhou',newLabel:'✨ New',noResult:'No matching results'},
- zh:{all:'全部',search:'搜索本栏目...',found:'地点数量',copyName:'复制中文名称',copyAddress:'复制中文地址',copyDidi:'复制目的地用于滴滴',amap:'高德地图搜索',metro:'地铁',address:'中文地址',addressEn:'英文地址',note:'备注',more:'查看更多',copied:'已复制',unavailable:'无法自动复制',missing:'原始资料未提供',info:'广州介绍',searchMatches:'广州匹配地点',newLabel:'✨ 新增',noResult:'没有匹配结果'}
+ ar:{all:'الكل',search:'ابحث داخل القسم...',found:'عدد الأماكن',copyName:'نسخ الاسم الصيني',copyAddress:'نسخ العنوان الصيني',copyDidi:'فتح DiDi داخل Alipay',amap:'فتح البحث في AMAP',metro:'المترو',address:'العنوان الصيني',addressEn:'العنوان الإنجليزي',note:'ملاحظات',more:'عرض المزيد',copied:'تم نسخ النص',unavailable:'تعذر النسخ آليًا',missing:'المعلومة غير متوفرة في المصدر',info:'معلومات غوانزو',searchMatches:'نتائج مطابقة داخل غوانزو',newLabel:'✨ جديد',noResult:'لا توجد نتائج مطابقة'},
+ en:{all:'All',search:'Search within this section...',found:'Places',copyName:'Copy Chinese name',copyAddress:'Copy Chinese address',copyDidi:'Open DiDi in Alipay',amap:'Search AMAP',metro:'Metro',address:'Chinese address',addressEn:'English address',note:'Notes',more:'Show more',copied:'Copied',unavailable:'Could not copy automatically',missing:'Not provided in source',info:'About Guangzhou',searchMatches:'Matching places in Guangzhou',newLabel:'✨ New',noResult:'No matching results'},
+ zh:{all:'全部',search:'搜索本栏目...',found:'地点数量',copyName:'复制中文名称',copyAddress:'复制中文地址',copyDidi:'在支付宝打开滴滴',amap:'高德地图搜索',metro:'地铁',address:'中文地址',addressEn:'英文地址',note:'备注',more:'查看更多',copied:'已复制',unavailable:'无法自动复制',missing:'原始资料未提供',info:'广州介绍',searchMatches:'广州匹配地点',newLabel:'✨ 新增',noResult:'没有匹配结果'}
  };
  function name(r){return lang==='en'?(r.en||r.ar):lang==='zh'?(r.zh||r.ar):r.ar}
   // V041 – Opening-year label, only for verified record-level dates.
@@ -101,7 +110,7 @@
  function recordCard(r){const m=ui[lang],article=element('article','gz-place');article.id='place-'+r.id;article.dataset.placeId=r.id;if(r.id===highlighted)article.classList.add('highlight');
   const actionsWrap=element('div','gz-place-actions');
   const actions=element('div','gz-buttons');
-  function addAction(icon,label,value,cssClass){if(!value)return;const btn=element('button','gz-action '+(cssClass||''));btn.type='button';btn.title=label;btn.setAttribute('aria-label',label);if(cssClass==='gz-action-didi'){const img=element('img','gz-action-icon by3-didi-image');img.src='assets/didi-taxi-approved.png';img.style.cssText='display:block!important;width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;max-height:27px!important;object-fit:contain!important;flex:0 0 27px!important;margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important';img.alt='';img.setAttribute('aria-hidden','true');btn.append(img)}else btn.append(element('span','gz-action-icon',icon));btn.append(element('span','gz-action-label',cssClass==='gz-action-copy'?(lang==='en'?'Copy':lang==='zh'?'复制':'نسخ'):cssClass==='gz-action-didi'?'DiDi':'AMAP'));btn.addEventListener('click',()=>copyValue(value));actions.append(btn)}
+  function addAction(icon,label,value,cssClass){if(!value)return;const btn=element('button','gz-action '+(cssClass||''));btn.type='button';btn.title=label;btn.setAttribute('aria-label',label);if(cssClass==='gz-action-didi'){const img=element('img','gz-action-icon by3-didi-image');img.src='assets/didi-taxi-approved.png';img.style.cssText='display:block!important;width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;max-height:27px!important;object-fit:contain!important;flex:0 0 27px!important;margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important';img.alt='';img.setAttribute('aria-hidden','true');btn.append(img)}else btn.append(element('span','gz-action-icon',icon));btn.append(element('span','gz-action-label',cssClass==='gz-action-copy'?(lang==='en'?'Copy':lang==='zh'?'复制':'نسخ'):cssClass==='gz-action-didi'?'DiDi':'AMAP'));btn.addEventListener('click',()=>cssClass==='gz-action-didi'?openDidiAlipay(value):copyValue(value));actions.append(btn)}
   const target=r.addressZh||r.zh||r.en||r.ar;
   if(r.subtype==='الكافيهات'&&r.zh&&/[\u3400-\u9fff]/.test(r.zh))addAction('⧉',m.copyName,r.zh,'gz-action-copy');
   if(r.subtype==='الكافيهات'&&r.addressZh)addAction('⧉',m.copyAddress,r.addressZh,'gz-action-copy');
