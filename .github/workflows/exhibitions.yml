@@ -1,0 +1,29 @@
+name: Update China exhibitions
+on:
+  schedule:
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: exhibitions-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Search and update exhibitions
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/update_exhibitions.py
+      - name: Save exhibition data
+        run: |
+          git config user.name 'bouyousef-exhibitions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/exhibitions-v037.json data/exhibitions-v037.js data/exhibitions-update.json
+          if ! git diff --cached --quiet; then git commit -m 'Update exhibition calendar'; git push; fi

@@ -1391,15 +1391,15 @@ autoTimer=window.setTimeout(close,2050);
 </section><section class="detail" hidden="" id="serviceDetail"><div class="detail-box"><h2 id="serviceTitle"></h2><p id="serviceComing">هذا القسم قيد التجهيز</p><button class="back-button" id="serviceHome" type="button">العودة إلى الرئيسية</button></div></section>
 
 
-<section id="by37ExhibitionsPage" class="by37-page" dir="rtl" hidden aria-label="معارض الصين لعام 2026">
- <header class="by37-hero"><div class="by37-hero-main"><div class="by37-mark" aria-hidden="true">🏛️</div><div><h1>معارض الصين 2026</h1><p>تقويم المعارض التجارية والصناعية في المدن الصينية · البحث حسب المدينة والشهر والنشاط</p></div></div><button type="button" id="by37Home" class="by37-home">🏠 العودة إلى الرئيسية</button></header>
+<section id="by37ExhibitionsPage" class="by37-page" dir="rtl" hidden aria-label="معارض الصين">
+ <header class="by37-hero"><div class="by37-hero-main"><div class="by37-mark" aria-hidden="true">🏛️</div><div><h1>معارض الصين</h1><p>تقويم المعارض التجارية والصناعية في المدن الصينية · البحث حسب المدينة والشهر والنشاط</p></div></div><button type="button" id="by37Home" class="by37-home">🏠 العودة إلى الرئيسية</button></header>
  <div class="by37-panel"><div class="by37-filters">
  <label class="by37-field by37-search">🔍 البحث عن معرض أو محتواه<input id="by37Search" type="search" autocomplete="off" placeholder="اسم المعرض أو القطاع أو الموقع..." /></label>
  <label class="by37-field">📍 المدينة<select id="by37City"></select></label>
  <label class="by37-field">📅 الشهر<select id="by37Month"></select></label>
  <label class="by37-field">🗂️ نوع المعرض<select id="by37Category"></select></label>
  <button type="button" id="by37Reset" class="by37-reset">↻ مسح الفلاتر</button></div>
- <div class="by37-note">المواعيد المنشورة قابلة للتغيير من المنظمين. الصفوف المعلّمة «بحاجة لإعادة تأكيد» لا تعتمدها للحجز قبل مراجعة الموقع الرسمي. القائمة أولية وغير شاملة لكل معارض الصين.</div>
+ <div class="by37-note"><span id="by37UpdateInfo" aria-live="polite">جاري التحقق من التحديث الآلي...</span> <button type="button" id="by37Refresh" class="by37-reset">↻ جلب آخر تحديث</button> <label><input type="checkbox" id="by37Past"> عرض المعارض المنتهية</label></div><div class="by37-note">المواعيد المنشورة قابلة للتغيير من المنظمين. الصفوف المعلّمة «بحاجة لإعادة تأكيد» لا تعتمدها للحجز قبل مراجعة الموقع الرسمي. القائمة أولية وغير شاملة لكل معارض الصين.</div>
  <div class="by37-table-wrap"><table class="by37-table"><thead><tr><th>مسلسل</th><th>محتوى المعرض</th><th>تاريخ البداية</th><th>تاريخ النهاية</th><th>المدينة</th><th>عنوان المعرض والمركز</th></tr></thead><tbody id="by37Rows"></tbody></table></div>
  <div id="by37Cards" class="by37-mobile-cards"></div><footer class="by37-foot"><strong id="by37Count"></strong><span>يُعرض تاريخ كل معرض حسب توقيت الصين. لتأكيد العنوان والمواعيد افتح رابط المصدر.</span></footer></div>
  <nav class="by37-bottom-nav" aria-label="التنقل في أسفل معارض الصين"><button type="button" id="by37BottomTop" class="by37-home">⬆️ العودة إلى الأعلى</button><button type="button" id="by37BottomHome" class="by37-home">🏠 العودة إلى الصفحة الرئيسية</button></nav>
