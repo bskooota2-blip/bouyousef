@@ -68,11 +68,36 @@ function init(){
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
  dialog.addEventListener('close',()=>{seq++;pos=null;loc.disabled=false;loc.textContent='📍 تحديد موقعي الحالي';status.textContent='نطلب إذنك لتحديد موقعك، ولن نحفظه.';clearResults();refresh();});
  function place(){
-  const el=document.querySelector('#by3GlobalSearchTrigger,.by068-search-btn,#by4-search-fab,.by164-search-fab');
-  if(!el)return;const r=el.getBoundingClientRect();
-  if(r.width&&r.height&&r.top>innerHeight*.55&&r.bottom<=innerHeight+2&&r.right>innerWidth*.5){fab.style.bottom=Math.max(12,innerHeight-r.top+8)+'px';fab.style.right=Math.max(8,innerWidth-r.right)+'px';}
+  // Prefer the fixed site-wide search, never an inline form's submit button.
+  const candidates=document.querySelectorAll('#by3GlobalSearchTrigger,#by4-search-fab,.by4-search-fab,#by164-search-fab,.by164-search-fab,.by068-search-btn');
+  let anchor=null,rect=null;
+  for(const el of candidates){
+   if(getComputedStyle(el).position!=='fixed')continue;
+   const r=el.getBoundingClientRect();
+   if(r.width>0&&r.height>0&&r.top>=0&&r.bottom<=innerHeight+4&&r.right>innerWidth/2){anchor=el;rect=r;break;}
+  }
+  if(rect){
+   // Keep an explicit gap between the two independent controls.
+   fab.style.bottom=Math.ceil(innerHeight-rect.top+12)+'px';
+   fab.style.right=Math.max(8,Math.round(innerWidth-rect.right))+'px';
+  }else{
+   fab.style.removeProperty('bottom');fab.style.removeProperty('right');
+  }
+  if(anchor!==observedAnchor){
+   if(anchorResize&&observedAnchor)anchorResize.unobserve(observedAnchor);
+   if(anchorResize&&anchor)anchorResize.observe(anchor);
+   observedAnchor=anchor;
+  }
  }
- window.addEventListener('resize',place);window.addEventListener('load',place,{once:true});setTimeout(place,600);place();refresh();
+ let observedAnchor=null,framePending=false;
+ const schedulePlace=()=>{if(!framePending){framePending=true;requestAnimationFrame(()=>{framePending=false;place();});}};
+ const anchorResize=typeof ResizeObserver==='function'?new ResizeObserver(schedulePlace):null;
+ window.addEventListener('resize',schedulePlace);window.addEventListener('scroll',schedulePlace,{passive:true});
+ window.addEventListener('load',schedulePlace,{once:true});
+ if(window.visualViewport){visualViewport.addEventListener('resize',schedulePlace);visualViewport.addEventListener('scroll',schedulePlace);}
+ // Some pages inject the search button after loading.
+ if(typeof MutationObserver==='function')new MutationObserver(schedulePlace).observe(document.body,{childList:true,subtree:true});
+ setTimeout(schedulePlace,600);place();refresh();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
