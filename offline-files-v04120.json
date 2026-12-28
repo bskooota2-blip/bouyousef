@@ -210,7 +210,23 @@
     "./assets/city-illustrations/yangshuo.svg",
     "./assets/city-illustrations/zhangjiajie.svg",
     "./assets/city-illustrations/chongqing.svg",
-    "./assets/city-illustrations/hainan.svg"
+    "./assets/city-illustrations/hainan.svg",
+    "./data/by-localization-v1.js",
+    "./data/localization-tr-fa-china-1.json",
+    "./data/localization-tr-fa-china-2.json",
+    "./data/localization-tr-fa-china-3.json",
+    "./data/localization-tr-fa-china-4.json",
+    "./data/localization-tr-fa-china-5.json",
+    "./data/localization-tr-fa-ui-1.json",
+    "./data/localization-tr-fa-ui-2.json",
+    "./data/localization-tr-fa-ui-3.json",
+    "./data/localization-tr-fa-ui-4.json",
+    "./data/localization-tr-fa-ui-5.json",
+    "./data/localization-tr-fa-ui-6.json",
+    "./data/localization-tr-fa-ui-7.json",
+    "./data/localization-tr-fa-ui-8.json",
+    "./data/localization-tr-fa-ui-9.json",
+    "./data/localization-tr-fa-ui-10.json"
   ],
   "note": "Only same-origin public static files; no API, login or external content, videos excluded."
 }
