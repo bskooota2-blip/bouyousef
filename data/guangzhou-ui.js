@@ -115,7 +115,7 @@ function openDidiAlipay(value){
   if(r.subtype==='الكافيهات'&&r.zh&&/[\u3400-\u9fff]/.test(r.zh))addAction('⧉',m.copyName,r.zh,'gz-action-copy');
   if(r.subtype==='الكافيهات'&&r.addressZh)addAction('⧉',m.copyAddress,r.addressZh,'gz-action-copy');
   if(r.subtype!=='الكافيهات')addAction('⧉',r.addressZh?m.copyAddress:r.zh?m.copyName:(lang==='ar'?'نسخ اسم المكان':lang==='en'?'Copy place name':'复制地点名称'),target,'gz-action-copy');
-  if(target){addAction('◔',m.copyDidi,target,'gz-action-didi');const anchor=element('a','gz-amap gz-action gz-action-amap');anchor.href='https://uri.amap.com/search?keyword='+encodeURIComponent(target)+'&city='+encodeURIComponent('广州');anchor.target='_blank';anchor.rel='noopener noreferrer';anchor.title=m.amap;anchor.setAttribute('aria-label',m.amap);anchor.append(element('span','gz-action-icon','➤'),element('span','gz-action-label','AMAP'));actions.append(anchor)}
+  if(target){addAction('◔',m.copyDidi,target,'gz-action-didi');const anchor=element('a','gz-amap gz-action gz-action-amap');anchor.href=(typeof r.amapUrl==='string'&&/^https:\/\/(?:www|ditu)\.amap\.com\/place\/[A-Za-z0-9]+$/.test(r.amapUrl))?r.amapUrl:'https://uri.amap.com/search?keyword='+encodeURIComponent(target)+'&city='+encodeURIComponent('广州');anchor.target='_blank';anchor.rel='noopener noreferrer';anchor.title=m.amap;anchor.setAttribute('aria-label',m.amap);anchor.append(element('span','gz-action-icon','➤'),element('span','gz-action-label','AMAP'));actions.append(anchor)}
   actions.append(window.BYSharePlaceButton(r,'广州'));
   actionsWrap.append(actions);
   const main=element('div','gz-place-main');
