@@ -226,7 +226,8 @@
     "./data/localization-tr-fa-ui-7.json",
     "./data/localization-tr-fa-ui-8.json",
     "./data/localization-tr-fa-ui-9.json",
-    "./data/localization-tr-fa-ui-10.json"
+    "./data/localization-tr-fa-ui-10.json",
+    "./assets/bouyousef2-social-icon-2027.png"
   ],
   "note": "Only same-origin public static files; no API, login or external content, videos excluded."
 }
