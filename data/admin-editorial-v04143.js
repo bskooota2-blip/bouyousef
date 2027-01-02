@@ -15,7 +15,7 @@
  const publicPlace=r=>!!(r?.id&&r.section&&r.section!=='manager'&&!r.excludeFromListing&&!(r.sections||[]).includes('manager')&&!r.private&&!r.isPrivate);
  const token=()=>window.BY41_IS_MEMBER===true?window.BY41_EDITORIAL_TOKEN?.():null;
  const get=(city,id)=>rows.get(key(city,id))||{};
- const recommended=(city,r)=>publicPlace(r)&&get(city,r.id).recommended===true;
+ const recommended=(city,r)=>publicPlace(r)&&(get(city,r.id).recommended ?? (city==='guangzhou'&&r.editorialDefaultRecommended===true))===true;
  const note=(city,r)=>publicPlace(r)?String(get(city,r.id).note||''):'';
  const searchText=(city,r)=>[worth(r)?WORTH:'',recommended(city,r)?'أهم الأماكن اهم الاماكن توصيات بويوسف الصبر':'',note(city,r)?'ملاحظات بويوسف '+note(city,r):''].join(' ');
  const label=()=>FILTER;
