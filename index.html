@@ -1200,7 +1200,7 @@ body:not(.gz-v010):not(.gz-v008) #globalPrayer .qibla strong{line-height:1.1}
 #ahSplashOverlay{display:none;position:fixed;inset:0;z-index:2147483000;place-items:center;background:#fff;padding:16px;opacity:1;visibility:visible;transition:opacity .30s ease,visibility .30s ease}
 html.ah-splash-active #ahSplashOverlay{display:grid}
 #ahSplashOverlay.ah-splash-out{opacity:0;visibility:hidden;pointer-events:none}
-#ahSplashLogo{display:block;width:100%;max-width:min(76vw,470px);max-height:min(76vh,470px);height:auto;object-fit:contain;animation:ah-zoom-single-v2 1.55s cubic-bezier(.18,.65,.22,1) both}
+#ahSplashLogo{display:block;width:min(100%,540px);max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);height:auto;object-fit:contain;animation:ah-zoom-single-v2 1.55s cubic-bezier(.18,.65,.22,1) both}
 #ahSplashSkip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #8fbbd7;border-radius:100px;background:#fff;padding:8px 20px;color:#083963;font:inherit;font-weight:800;cursor:pointer}
 @keyframes ah-zoom-single-v2{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#ahSplashLogo{animation:none}#ahSplashOverlay{transition:none}}
@@ -1210,7 +1210,7 @@ html.ah-splash-active #ahSplashOverlay{display:grid}
 (function(){'use strict';
 var standalone=!!(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
 var reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-var seen=false;try{seen=window.sessionStorage.getItem('ah_splash_seen_v2')==='1';}catch(e){}
+var seen=false;try{seen=window.sessionStorage.getItem('ah_splash_seen_v3')==='1';}catch(e){}
 if(!standalone&&!reduced&&!seen){document.documentElement.classList.add('ah-splash-active');}
 })();
 </script><style id="by2-city-local-search-style">
@@ -1299,7 +1299,7 @@ body.gz-v010 #selectedCityEnglish:after{content:"";display:block;width:43px;heig
 </style>
 <script defer src="data/by-localization-v1.js?v=20261228"></script>
 </head><body><div id="ahSplashOverlay" role="group" aria-label="شعار الصبر" aria-live="off">
-<img id="ahSplashLogo" src="assets/bouyousef2-social-icon-transparent-2027.png" alt="بويوسف – صديقك في الصين" width="470" height="470" fetchpriority="high"/>
+<img id="ahSplashLogo" src="assets/bouyousef-opening-2027.webp" alt="بويوسف – صديقك في الصين" width="941" height="1672" fetchpriority="high"/>
 <button id="ahSplashSkip" type="button">تخطي</button></div>
 
 
@@ -1308,7 +1308,7 @@ body.gz-v010 #selectedCityEnglish:after{content:"";display:block;width:43px;heig
 (function(){'use strict';
 var overlay=document.getElementById('ahSplashOverlay'),skip=document.getElementById('ahSplashSkip'),doc=document.documentElement;
 if(!overlay||!skip||!doc.classList.contains('ah-splash-active'))return;
-try{window.sessionStorage.setItem('ah_splash_seen_v2','1');}catch(e){}
+try{window.sessionStorage.setItem('ah_splash_seen_v3','1');}catch(e){}
 var closed=false,autoTimer=null,cleanupTimer=null;
 function close(){if(closed)return;closed=true;
 if(autoTimer!==null)window.clearTimeout(autoTimer);
@@ -1669,7 +1669,7 @@ article.gz-place .gz-action-share .gz-action-icon{color:#087cb7!important;font-s
   sync();
 })();
 </script>
-<section id="by2OfflinePanel" aria-label="تنزيل دليل الصين للاستخدام دون إنترنت"><h2>📲 دليل الصين دون إنترنت</h2><p>نزّل صفحات الدليل وصوره على هذا الجهاز مرة واحدة أثناء الاتصال. تستطيع بعدها تصفح الملفات المحفوظة بلا إنترنت. لا يشمل الخرائط المباشرة أو واتساب أو تسجيل الدخول عبر الخادم.</p><div class="by2-actions"><button type="button" data-by2-download>⬇ تحميل دليل الصين للاستخدام دون إنترنت</button><button type="button" class="by2-clear" data-by2-clear>حذف النسخة المحفوظة</button></div><progress data-by2-progress max="100" value="0" hidden></progress><p data-by2-status role="status" aria-live="polite">التنزيل اختياري وقد يستهلك مساحة على الهاتف. ابدأ التحميل على شبكة Wi-Fi.</p></section><div id="by2OfflineBadge" hidden></div><script src="offline-download.js?v=20270102-transparent-icon" defer></script><button type="button" id="by2StoreQuick" class="by2-store-quick" aria-label="الدخول إلى متجرنا" data-by2-store-action>🛍️ متجرنا</button>
+<section id="by2OfflinePanel" aria-label="تنزيل دليل الصين للاستخدام دون إنترنت"><h2>📲 دليل الصين دون إنترنت</h2><p>نزّل صفحات الدليل وصوره على هذا الجهاز مرة واحدة أثناء الاتصال. تستطيع بعدها تصفح الملفات المحفوظة بلا إنترنت. لا يشمل الخرائط المباشرة أو واتساب أو تسجيل الدخول عبر الخادم.</p><div class="by2-actions"><button type="button" data-by2-download>⬇ تحميل دليل الصين للاستخدام دون إنترنت</button><button type="button" class="by2-clear" data-by2-clear>حذف النسخة المحفوظة</button></div><progress data-by2-progress max="100" value="0" hidden></progress><p data-by2-status role="status" aria-live="polite">التنزيل اختياري وقد يستهلك مساحة على الهاتف. ابدأ التحميل على شبكة Wi-Fi.</p></section><div id="by2OfflineBadge" hidden></div><script src="offline-download.js?v=20270102-opening" defer></script><button type="button" id="by2StoreQuick" class="by2-store-quick" aria-label="الدخول إلى متجرنا" data-by2-store-action>🛍️ متجرنا</button>
 <script id="by2StoreEverywhereJS">
 (function(){'use strict';
 const trigger=()=>{const menu=document.querySelector('.sidebar [data-section="store"]');if(menu)menu.click();};
